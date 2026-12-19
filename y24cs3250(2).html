@@ -1,0 +1,54 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Layout and Events</title> 
+ 
+    <style> 
+        body { 
+            font-family: Arial; 
+            text-align: center; 
+            margin: 20px; 
+        } 
+ 
+        .container { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+        } 
+ 
+        button { 
+            padding: 15px; 
+            font-size: 18px; 
+        } 
+ 
+        #output { 
+            font-size: 20px; 
+            color: blue; 
+        } 
+    </style> 
+</head> 
+ 
+<body> 
+ 
+<h2>Event Listener Example</h2> 
+ 
+<div class="container"> 
+    <button id="btn1">Click Me</button> 
+    <button id="btn2">Change Message</button> 
+ 
+    <p id="output">Waiting for an event...</p> 
+</div> 
+ 
+<script> 
+    document.getElementById("btn1").addEventListener("click", function() { 
+        document.getElementById("output").innerHTML = 
+            "Button 1 was clicked!"; 
+    }); 
+ 
+    document.getElementById("btn2").addEventListener("click", function() { 
+        document.getElementById("output").innerHTML = 
+            "Message changed successfully!"; 
+    }); 
+</script> 
+</body> 
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>GUI Components</title> 
+    <style> 
+        body { 
+            font-family: Arial; 
+            background-color: lightblue; 
+            text-align: center; 
+            padding: 30px; 
+        } 
+ 
+        h1 { 
+            color: darkblue; 
+        } 
+ 
+        .box { 
+            background-color: white; 
+            padding: 20px; 
+            border-radius: 15px; 
+        } 
+ 
+        button { 
+            background-color: green; 
+            color: white; 
+            padding: 12px 25px; 
+            border: none; 
+            border-radius: 8px; 
+        } 
+    </style> 
+</head> 
+ 
+<body> 
+    <div class="box"> 
+        <h1>Mobile Application</h1> 
+ 
+        <label>Name:</label><br> 
+        <input type="text" id="name" placeholder="Enter your name"><br><br> 
+ 
+        <label>Course:</label><br> 
+        <select> 
+            <option>AI & ML</option> 
+            <option>Computer Science</option> 
+            <option>Information Technology</option> 
+        </select><br><br> 
+ 
+        <button onclick="display()">Submit</button> 
+<p id="result"></p> 
+</div> 
+<script> 
+function display() { 
+let name = document.getElementById("name").value; 
+document.getElementById("result").innerHTML = 
+"Welcome, " + name + "!"; 
+} 
+</script> 
+</body> 
+</html> 

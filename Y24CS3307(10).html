@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Alarm Application</title>
+
+<style>
+body {
+font-family: Arial;
+text-align: center;
+padding: 40px;
+}
+
+input {
+padding: 12px;
+font-size: 18px;
+}
+
+button {
+padding: 12px 25px;
+margin: 15px;
+}
+
+#status {
+font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+<h2>Alarm Application</h2>
+
+<input type="time" id="alarmTime">
+
+<br>
+
+<button onclick="setAlarm()">Set Alarm</button>
+
+<p id="status"></p>
+
+<script>
+let alarm;
+
+function setAlarm() {
+let time = document.getElementById("alarmTime").value;
+
+if (time == "") {
+alert("Select alarm time");
+return;
+}
+
+document.getElementById("status").innerHTML =
+"Alarm set for " + time;
+
+alarm = setInterval(function() {
+let now = new Date();
+
+let current =
+String(now.getHours()).padStart(2, "0")
++ ":"
++ String(now.getMinutes()).padStart(2, "0");
+
+if (current == time) {
+alert("Alarm! It is " + time);
+clearInterval(alarm);
+}
+}, 1000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GPS LOCATION</title>
+<style>
+body{
+font-family :arial;
+text-align :center;
+padding :30px;
+}
+button{
+padding :20px;
+font-size :17px;
+}
+#location{
+margin-top :20px;
+font-size :18px;
+</style>
+</head>
+<body>
+<h2> GPS LOCATION </h2>
+<button onclick="getlocation()">
+Get My Location
+</button>
+<div id="location">
+Location Not Available
+</div>
+<script>
+function getlocation(){
+if(navigator.getlocation){
+navigator.getcurrentposition(
+showposition,
+showerror
+);
+}else{
+document.getElementById("location").innerhtml="geo location is not supported;
+}
+}
+function showposition(position){
+document.getElementById("location").innerhtml="latitude:"+position.words.latitude+"<br>longitude:"+position.words.longitude;
+}
+function showerror(){
+document.getElementById("location").innerhtml="unable to obtain location";
+</script>
+</body>
+</html>

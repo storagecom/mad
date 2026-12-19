@@ -1,0 +1,50 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Notification Manager</title> 
+ 
+    <style> 
+        body { 
+            font-family: Arial; 
+            text-align: center; 
+            padding: 40px; 
+        } 
+ 
+        button { 
+            padding: 15px 25px; 
+            font-size: 18px; 
+        } 
+    </style> 
+</head> 
+ 
+<body> 
+ 
+<h2>Notification Manager</h2> 
+ 
+<button onclick="showNotification()"> 
+    Show Notification 
+</button> 
+ 
+<script> 
+    function showNotification() { 
+ 
+        if ("Notification" in window) { 
+ 
+            Notification.requestPermission().then(function(permission) { 
+ 
+                if (permission === "granted") { 
+                    new Notification("Mobile Application", { 
+                        body: "This is a sample notification." 
+                    }); 
+                } 
+ 
+            }); 
+ 
+        } else { 
+            alert("Notifications are not supported."); 
+        } 
+    } 
+</script> 
+ 
+</body> 
+</html>
